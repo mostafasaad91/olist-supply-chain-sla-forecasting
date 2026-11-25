@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+outputs/olist_dw.db
+data/raw/*.csv
+.DS_Store
+Thumbs.db

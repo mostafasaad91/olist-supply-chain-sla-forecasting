@@ -1,0 +1,370 @@
+{
+  "dataset": "Official Olist Brazilian E-Commerce (8 Relational Tables, 2016-2018)",
+  "qa_audit": {
+    "total_orders_raw": 99441,
+    "delivered_orders": 96478,
+    "canceled_or_unavailable": 1234,
+    "delivered_missing_date": 8,
+    "total_customer_order_keys": 99441,
+    "unique_real_customers": 96096,
+    "total_order_item_lines": 112650,
+    "total_sellers": 3095,
+    "total_products": 32951,
+    "untranslated_category_products": 13,
+    "multi_review_orders": 547
+  },
+  "executive_kpis": {
+    "delivered_enriched_orders": 95824,
+    "total_gmv_brl": 15294664.29,
+    "avg_order_value_brl": 159.61,
+    "avg_delivery_days": 12.52,
+    "late_delivery_pct": 7.99,
+    "avg_review_score": 4.156,
+    "overall_bad_review_pct": 12.77,
+    "top10_categories_gmv_share_pct": 62.44,
+    "top20pct_active_sellers_gmv_share_pct": 64.35,
+    "true_repeat_rate_pct": 2.98
+  },
+  "statistical_tests": {
+    "late_orders_count": 7661,
+    "ontime_orders_count": 88163,
+    "late_delivery_pct": 7.99,
+    "bad_review_rate_late_pct": 53.99,
+    "bad_review_rate_ontime_pct": 9.19,
+    "bad_review_relative_risk": 5.88,
+    "avg_rating_late": 2.567,
+    "avg_rating_ontime": 4.294,
+    "chi2_statistic": 12696.53,
+    "chi2_p_value": 0.0,
+    "mannwhitney_p_value": 0.0,
+    "same_state_avg_days": 7.93,
+    "cross_state_avg_days": 15.09,
+    "same_state_late_pct": 6.01,
+    "cross_state_late_pct": 9.11,
+    "unique_customers_delivered": 92747,
+    "repeat_customers_count": 2764,
+    "true_repeat_rate_pct": 2.98,
+    "late_ever_avg_score": 2.59,
+    "ontime_only_avg_score": 4.293
+  },
+  "bad_review_ml": {
+    "split_strategy": "Chronological Out-of-Time (Train <=2018-03, Val 2018-04..05, Test >=2018-06)",
+    "splits": {
+      "train_orders": 63830,
+      "val_orders": 13474,
+      "test_orders": 18520,
+      "train_late_pct": 9.02,
+      "val_late_pct": 6.69,
+      "test_late_pct": 5.4,
+      "train_bad_review_pct": 13.97,
+      "val_bad_review_pct": 11.25,
+      "test_bad_review_pct": 9.72
+    },
+    "models": {
+      "Majority Baseline": {
+        "val_roc_auc": 0.5,
+        "val_pr_auc": 0.1125,
+        "test_roc_auc": 0.5,
+        "test_roc_auc_ci95": [
+          0.5,
+          0.5
+        ],
+        "test_pr_auc": 0.0972,
+        "test_brier": 0.0896
+      },
+      "Logistic Regression": {
+        "val_roc_auc": 0.7363,
+        "val_pr_auc": 0.3551,
+        "test_roc_auc": 0.6882,
+        "test_roc_auc_ci95": [
+          0.6731,
+          0.7022
+        ],
+        "test_pr_auc": 0.2698,
+        "test_brier": 0.0806
+      },
+      "LightGBM": {
+        "val_roc_auc": 0.7302,
+        "val_pr_auc": 0.3969,
+        "test_roc_auc": 0.688,
+        "test_roc_auc_ci95": [
+          0.6744,
+          0.7019
+        ],
+        "test_pr_auc": 0.3093,
+        "test_brier": 0.0777
+      },
+      "XGBoost": {
+        "val_roc_auc": 0.7308,
+        "val_pr_auc": 0.3934,
+        "test_roc_auc": 0.6902,
+        "test_roc_auc_ci95": [
+          0.6774,
+          0.7038
+        ],
+        "test_pr_auc": 0.309,
+        "test_brier": 0.0778
+      }
+    },
+    "selected_model": "LightGBM",
+    "roi_optimization": {
+      "offer_cost_brl": 12.0,
+      "expected_saved_ltv_brl": 62.99999999999999,
+      "default_050_test": {
+        "threshold": 0.5,
+        "flagged_orders": 470,
+        "true_bad_caught": 289,
+        "precision_pct": 61.49,
+        "recall_pct": 16.05,
+        "net_profit_brl": 12567.0
+      },
+      "val_optimized_test": {
+        "threshold": 0.23,
+        "flagged_orders": 1239,
+        "true_bad_caught": 526,
+        "precision_pct": 42.45,
+        "recall_pct": 29.21,
+        "net_profit_brl": 18270.0
+      },
+      "net_profit_lift_pct": 45.4
+    },
+    "top_shap_features": [
+      {
+        "feature": "delay_x_items",
+        "mean_abs_shap": 0.2004,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "item_count",
+        "mean_abs_shap": 0.1932,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "delivery_delay_days",
+        "mean_abs_shap": 0.1277,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "seller_dispatch_days",
+        "mean_abs_shap": 0.1266,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "carrier_transit_days",
+        "mean_abs_shap": 0.1064,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "estimated_delivery_days",
+        "mean_abs_shap": 0.0675,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "log_weight",
+        "mean_abs_shap": 0.0652,
+        "direction": "reduces_risk"
+      },
+      {
+        "feature": "freight_ratio",
+        "mean_abs_shap": 0.0367,
+        "direction": "reduces_risk"
+      },
+      {
+        "feature": "max_installments",
+        "mean_abs_shap": 0.0317,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "log_gmv",
+        "mean_abs_shap": 0.0301,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "unique_sellers",
+        "mean_abs_shap": 0.0291,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "cat_grouped_sports_leisure",
+        "mean_abs_shap": 0.0234,
+        "direction": "reduces_risk"
+      }
+    ]
+  },
+  "gmv_forecast": {
+    "full_months_used": "2017-01 to 2018-08 (20 complete months; partial boundary months excluded)",
+    "holdout_window": "2018-05 to 2018-08 (4 months)",
+    "models": {
+      "Naive Last-Month": {
+        "mae_brl": 38856.87,
+        "rmse_brl": 59419.11,
+        "mape_pct": 3.86
+      },
+      "3-Month Moving Avg": {
+        "mae_brl": 76900.06,
+        "rmse_brl": 79494.37,
+        "mape_pct": 7.51
+      },
+      "Ridge Damped-Trend+Seasonality": {
+        "mae_brl": 37326.89,
+        "rmse_brl": 49443.81,
+        "mape_pct": 3.5
+      }
+    },
+    "forward_3m_forecast": [
+      {
+        "order_month": "2018-09",
+        "actual_gmv_brl": NaN,
+        "forecast_gmv_brl": 1003094.62,
+        "lower_80_brl": 910057.38,
+        "upper_80_brl": 1096131.86,
+        "period_type": "Forecast"
+      },
+      {
+        "order_month": "2018-10",
+        "actual_gmv_brl": NaN,
+        "forecast_gmv_brl": 1033716.12,
+        "lower_80_brl": 902141.59,
+        "upper_80_brl": 1165290.65,
+        "period_type": "Forecast"
+      },
+      {
+        "order_month": "2018-11",
+        "actual_gmv_brl": NaN,
+        "forecast_gmv_brl": 1331420.56,
+        "lower_80_brl": 1170275.33,
+        "upper_80_brl": 1492565.78,
+        "period_type": "Forecast"
+      }
+    ]
+  },
+  "top5_categories": [
+    {
+      "category_en": "health_beauty",
+      "orders": 8568,
+      "gmv_brl": 1403597.18,
+      "avg_order_value": 163.82,
+      "avg_freight_ratio_pct": 27.97,
+      "avg_delivery_days": 12.06,
+      "late_delivery_pct": 8.84,
+      "avg_review_score": 4.233,
+      "bad_review_pct": 11.33,
+      "gmv_share_pct": 9.18,
+      "cum_gmv_share_pct": 9.18
+    },
+    {
+      "category_en": "watches_gifts",
+      "orders": 5436,
+      "gmv_brl": 1255514.71,
+      "avg_order_value": 230.96,
+      "avg_freight_ratio_pct": 16.54,
+      "avg_delivery_days": 12.76,
+      "late_delivery_pct": 8.39,
+      "avg_review_score": 4.125,
+      "bad_review_pct": 13.56,
+      "gmv_share_pct": 8.21,
+      "cum_gmv_share_pct": 17.39
+    },
+    {
+      "category_en": "bed_bath_table",
+      "orders": 9058,
+      "gmv_brl": 1206279.66,
+      "avg_order_value": 133.17,
+      "avg_freight_ratio_pct": 27.14,
+      "avg_delivery_days": 12.97,
+      "late_delivery_pct": 8.64,
+      "avg_review_score": 4.011,
+      "bad_review_pct": 15.59,
+      "gmv_share_pct": 7.89,
+      "cum_gmv_share_pct": 25.27
+    },
+    {
+      "category_en": "sports_leisure",
+      "orders": 7445,
+      "gmv_brl": 1111038.25,
+      "avg_order_value": 149.23,
+      "avg_freight_ratio_pct": 28.3,
+      "avg_delivery_days": 12.23,
+      "late_delivery_pct": 7.7,
+      "avg_review_score": 4.236,
+      "bad_review_pct": 11.18,
+      "gmv_share_pct": 7.26,
+      "cum_gmv_share_pct": 32.54
+    },
+    {
+      "category_en": "computers_accessories",
+      "orders": 6468,
+      "gmv_brl": 1026991.3,
+      "avg_order_value": 158.78,
+      "avg_freight_ratio_pct": 29.78,
+      "avg_delivery_days": 13.15,
+      "late_delivery_pct": 7.62,
+      "avg_review_score": 4.087,
+      "bad_review_pct": 14.36,
+      "gmv_share_pct": 6.71,
+      "cum_gmv_share_pct": 39.25
+    }
+  ],
+  "top5_states": [
+    {
+      "customer_state": "SP",
+      "orders": 40266,
+      "gmv_brl": 5738439.84,
+      "avg_delivery_days": 8.75,
+      "avg_delay_vs_est_days": -10.4,
+      "late_delivery_pct": 5.83,
+      "same_state_pct": 75.89,
+      "avg_freight_ratio_pct": 25.21,
+      "avg_review_score": 4.247,
+      "bad_review_pct": 10.64
+    },
+    {
+      "customer_state": "RJ",
+      "orders": 12211,
+      "gmv_brl": 2026545.9,
+      "avg_delivery_days": 15.24,
+      "avg_delay_vs_est_days": -11.11,
+      "late_delivery_pct": 13.29,
+      "same_state_pct": 7.71,
+      "avg_freight_ratio_pct": 31.59,
+      "avg_review_score": 3.965,
+      "bad_review_pct": 18.29
+    },
+    {
+      "customer_state": "MG",
+      "orders": 11285,
+      "gmv_brl": 1804601.38,
+      "avg_delivery_days": 11.98,
+      "avg_delay_vs_est_days": -12.56,
+      "late_delivery_pct": 5.51,
+      "same_state_pct": 13.46,
+      "avg_freight_ratio_pct": 31.62,
+      "avg_review_score": 4.192,
+      "bad_review_pct": 11.71
+    },
+    {
+      "customer_state": "RS",
+      "orders": 5326,
+      "gmv_brl": 858587.43,
+      "avg_delivery_days": 15.28,
+      "avg_delay_vs_est_days": -13.22,
+      "late_delivery_pct": 7.1,
+      "same_state_pct": 5.37,
+      "avg_freight_ratio_pct": 33.95,
+      "avg_review_score": 4.186,
+      "bad_review_pct": 11.89
+    },
+    {
+      "customer_state": "PR",
+      "orders": 4900,
+      "gmv_brl": 779501.6,
+      "avg_delivery_days": 11.97,
+      "avg_delay_vs_est_days": -12.65,
+      "late_delivery_pct": 4.92,
+      "same_state_pct": 14.41,
+      "avg_freight_ratio_pct": 33.49,
+      "avg_review_score": 4.24,
+      "bad_review_pct": 10.84
+    }
+  ]
+}
