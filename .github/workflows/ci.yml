@@ -1,0 +1,63 @@
+name: Pipeline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  qa-tests:
+    name: SQLite Star Schema, Excel Formulas & ML QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CI dependencies
+        run: python -m pip install --upgrade pip && pip install pytest pandas openpyxl requests
+
+      - name: Syntax-check Python pipeline scripts
+        run: python -m py_compile src/run_pipeline.py src/build_excel_workbook.py scripts/download_olist_data.py
+
+      - name: Download Olist CSVs & build SQLite Star Schema
+        run: |
+          python scripts/download_olist_data.py
+          python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          import pandas as pd
+
+          root = Path(".")
+          raw_dir = root / "data" / "raw"
+          db_path = root / "outputs" / "olist_dw.db"
+          sql_file = root / "sql" / "01_olist_warehouse_views.sql"
+          if db_path.exists():
+              db_path.unlink()
+          conn = sqlite3.connect(db_path)
+          table_map = {
+              "raw_orders": "olist_orders_dataset.csv",
+              "raw_order_items": "olist_order_items_dataset.csv",
+              "raw_order_payments": "olist_order_payments_dataset.csv",
+              "raw_order_reviews": "olist_order_reviews_dataset.csv",
+              "raw_customers": "olist_customers_dataset.csv",
+              "raw_products": "olist_products_dataset.csv",
+              "raw_sellers": "olist_sellers_dataset.csv",
+              "raw_category_translation": "product_category_name_translation.csv",
+          }
+          for tbl, fname in table_map.items():
+              pd.read_csv(raw_dir / fname).to_sql(tbl, conn, if_exists="replace", index=False)
+          conn.executescript(sql_file.read_text(encoding="utf-8"))
+          conn.close()
+          print("SQLite Star Schema built successfully.")
+          PY
+
+      - name: Run automated QA test suite
+        run: pytest -v tests/test_pipeline.py

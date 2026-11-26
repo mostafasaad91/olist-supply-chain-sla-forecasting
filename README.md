@@ -1,4 +1,10 @@
 # Olist E-Commerce — Full-Stack Data Analytics & Data Science Engine
+
+[![Pipeline CI](https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics/actions/workflows/ci.yml)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-00E5FF?style=flat-square&logo=python&logoColor=white)
+![SQLite Star Schema](https://img.shields.io/badge/SQL-Star%20Schema-8B5CF6?style=flat-square)
+![Excel Live Workbook](https://img.shields.io/badge/Excel-50%2B%20Live%20Formulas-10B981?style=flat-square)
+
 ### SQL (Star Schema) · Excel (Live Executive Dashboard & What-If Simulator) · Python (Statistical Testing) · Data Science (LightGBM + SHAP + Time-Series Forecasting)
 
 > **All-in-One Full-Stack Business Analytics & ML Masterpiece** built on **99,441 real Brazilian E-Commerce orders** across **8 official Olist relational tables** (`R$15.29M GMV`, `95,824` enriched delivered orders, `92,747` unique real buyers).
