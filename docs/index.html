@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olist E-Commerce — Live Executive BI &amp; ML Dashboard | Mostafa Saad</title>
+  <meta name="description" content="Live interactive executive BI & ML dashboard built on 99,441 real Brazilian Olist orders: SQL Star Schema, 5.88x SLA impact, Ridge 3.50% MAPE GMV forecast, LightGBM + SHAP & 500-order CS action queue." />
+  <meta property="og:title" content="Olist E-Commerce — Live Executive BI & ML Dashboard" />
+  <meta property="og:description" content="95,824 zero-fanout orders · R$15.29M GMV · 5.88x SLA bad-review risk · LightGBM +45.4% CS ROI · 3.50% MAPE GMV forecast." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/mostafasaad91/olist-ecommerce-fullstack-analytics/main/assets/social-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-cyan" aria-hidden="true"></div>
+  <div class="orb orb-violet" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-group">
+        <span class="live-badge mono"><span class="pulse"></span>LIVE BI · 95,824 REAL ORDERS</span>
+        <h1>Olist E-Commerce <span class="cyan">Analytics Command Center</span></h1>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Dashboard Pages">
+        <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true" data-i18n="tab_overview">01 · Executive &amp; Forecast</button>
+        <button class="tab-btn" data-tab="sla" role="tab" aria-selected="false" data-i18n="tab_sla">02 · SLA &amp; Brazil States</button>
+        <button class="tab-btn" data-tab="pareto" role="tab" aria-selected="false" data-i18n="tab_pareto">03 · Categories &amp; Sellers</button>
+        <button class="tab-btn" data-tab="ml" role="tab" aria-selected="false" data-i18n="tab_ml">04 · LightGBM ML &amp; Queue</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="pill-btn mono" id="themeToggle" type="button" title="Toggle AMOLED / Light">☀</button>
+        <button class="pill-btn mono" id="langToggle" type="button">عربي</button>
+        <a href="https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics/raw/main/outputs/Olist_Executive_Analytics_Workbook.xlsx" class="pill-btn emerald-btn mono" target="_blank" rel="noopener">⬇ Excel (.xlsx)</a>
+        <a href="https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics" class="pill-btn mono external-only" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mostafasaad91.github.io/?track=data" class="pill-btn cyan-btn mono external-only" target="_blank" rel="noopener">Portfolio ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-body">
+    <!-- KPI RIBBON (Always Visible) -->
+    <section class="kpi-strip" id="kpiStrip">
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_gmv">DELIVERED GMV</span>
+        <strong class="kpi-val cyan mono">R$15.29M</strong>
+        <span class="kpi-sub">95,824 orders · AOV R$159.61</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_sla">SLA BREACH RISK</span>
+        <strong class="kpi-val rose mono">5.88x RR</strong>
+        <span class="kpi-sub">53.99% late vs 9.19% on-time</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_repeat">TRUE REPEAT RATE</span>
+        <strong class="kpi-val amber mono">2.98%</strong>
+        <span class="kpi-sub">2,764 / 92,747 unique buyers</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_mape">GMV FORECAST MAPE</span>
+        <strong class="kpi-val emerald mono">3.50%</strong>
+        <span class="kpi-sub">Ridge beats Naive 3.86%</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_roi">CS ML RECOVERY LIFT</span>
+        <strong class="kpi-val violet mono">+45.4%</strong>
+        <span class="kpi-sub">R$18,270 vs R$12,567 test net</span>
+      </div>
+      <div class="kpi-card glass">
+        <span class="kpi-lbl mono" data-i18n="k_qa">SQL STAR SCHEMA QA</span>
+        <strong class="kpi-val emerald mono">0 Fan-Out</strong>
+        <span class="kpi-sub">8 tables · Chi² 12,696.5</span>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 1: OVERVIEW & GMV FORECAST ================= -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="grid-2-wide">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan" data-i18n="ov_eyebrow">TIME-SERIES · 20 COMPLETE MONTHS + 3M RIDGE FORECAST</span>
+              <h2 data-i18n="ov_title">Monthly GMV Trajectory &amp; 80% Confidence Interval</h2>
+            </div>
+            <div class="seg-btns mono" id="gmvViewToggle">
+              <button class="seg-btn active" data-mode="forecast" type="button">GMV + Forecast</button>
+              <button class="seg-btn" data-mode="orders" type="button">Delivered Orders</button>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartMonthlyGmv"></canvas></div>
+          <div class="note-strip mono">
+            <span>Holdout (2018-05..08):</span>
+            <strong class="emerald">Ridge Damped-Trend 3.50% MAPE</strong> ·
+            <span>Naive Last-Month 3.86%</span> ·
+            <span>3M Moving Avg 7.51%</span> ·
+            <span class="cyan">Nov 2018 Peak Forecast: R$1.33M</span>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono rose" data-i18n="sla_trend_eyebrow">OPERATIONAL CORRELATION</span>
+              <h2 data-i18n="sla_trend_title">Monthly Late Delivery % vs Bad Reviews %</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartMonthlySla"></canvas></div>
+          <div class="note-strip mono">
+            <span>Avg Rating:</span> <strong class="emerald">4.29★ On-Time</strong> vs <strong class="rose">2.57★ Late</strong> ·
+            <span>Mann-Whitney p &lt; 1e-300</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono violet">SQL DATA QUALITY AUDIT · 8 OFFICIAL OLIST RELATIONAL TABLES</span>
+            <h2 data-i18n="qa_title">Zero-Fanout Warehouse &amp; Forward 3-Month GMV Forecast</h2>
+          </div>
+        </div>
+        <div class="qa-grid" id="qaGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: SLA & BRAZIL STATES ================= -->
+    <section class="tab-panel" id="panel-sla">
+      <div class="grid-2-eq">
+        <!-- LIVE WHAT-IF SLA RECOVERY SIMULATOR -->
+        <div class="card glass accent-emerald">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono emerald">INTERACTIVE BOARDROOM SIMULATOR (MIRRORS EXCEL WORKBOOK)</span>
+              <h2 data-i18n="sim_sla_title">What-If SLA Reduction &amp; CS Recovery Simulator</h2>
+            </div>
+            <span class="badge-pill mono emerald" id="simNetBadge">NET IMPACT</span>
+          </div>
+
+          <div class="sim-controls">
+            <div class="slider-row">
+              <div class="slider-lbl mono"><span>Late Delivery Reduction Target</span><strong class="cyan" id="valLateCut">25%</strong></div>
+              <input type="range" id="slLateCut" min="5" max="60" step="1" value="25" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl mono"><span>Proactive CS Voucher Cost (R$ / Flagged)</span><strong class="amber" id="valCost">R$12</strong></div>
+              <input type="range" id="slCost" min="5" max="30" step="1" value="12" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-lbl mono"><span>Saved Customer LTV / Retention Value (R$)</span><strong class="emerald" id="valLtv">R$63</strong></div>
+              <input type="range" id="slLtv" min="30" max="140" step="1" value="63" />
+            </div>
+          </div>
+
+          <div class="sim-results" id="slaSimResults"></div>
+
+          <div class="compare-strip mono">
+            <div><span>Same-State Logistics:</span> <strong class="emerald">7.93 days · 6.01% Late</strong></div>
+            <div><span>Cross-State Logistics:</span> <strong class="rose">15.09 days · 9.11% Late</strong></div>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan">REGIONAL BOTTLENECKS · TOP 12 STATES BY ORDER VOLUME</span>
+              <h2 data-i18n="state_chart_title">Late Delivery % vs Bad Review % by Brazilian State</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartStates"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono cyan">COMPLETE 27-STATE LOGISTICS SCORECARD</span>
+            <h2>All 27 Brazilian States (Click Column Header to Sort)</h2>
+          </div>
+          <input type="text" id="stateSearch" class="search-input mono" placeholder="Filter state (e.g. SP, RJ, BA)..." />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mono" id="stateTable">
+            <thead>
+              <tr>
+                <th data-sort="customer_state">State</th>
+                <th data-sort="orders">Orders</th>
+                <th data-sort="gmv_brl">GMV (R$)</th>
+                <th data-sort="avg_delivery_days">Avg Days</th>
+                <th data-sort="late_delivery_pct">Late %</th>
+                <th data-sort="same_state_pct">Same-State %</th>
+                <th data-sort="avg_freight_ratio_pct">Freight %</th>
+                <th data-sort="avg_review_score">Avg ★</th>
+                <th data-sort="bad_review_pct">Bad Rev %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: CATEGORIES & SELLERS ================= -->
+    <section class="tab-panel" id="panel-pareto">
+      <div class="grid-2-wide">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan">PARETO ANALYSIS · TOP 10 CATEGORIES = 62.44% OF GMV</span>
+              <h2>Top 12 Product Categories &amp; Cumulative Revenue Share</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartCatPareto"></canvas></div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono violet">SELLER CONCENTRATION · TOP 20% = 64.35% OF GMV</span>
+              <h2>Seller GMV Quintiles (791 Active Sellers ≥20 Orders)</h2>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartSellerQuintile"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono emerald">ALL 74 ENGLISH-NORMALIZED CATEGORIES</span>
+            <h2>Category Profitability, SLA &amp; Review Scorecard</h2>
+          </div>
+          <input type="text" id="catSearch" class="search-input mono" placeholder="Search 74 categories (e.g. watches, health)..." />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mono" id="catTable">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Orders</th>
+                <th>GMV (R$)</th>
+                <th>AOV</th>
+                <th>Freight %</th>
+                <th>Avg Days</th>
+                <th>Late %</th>
+                <th>Avg ★</th>
+                <th>Bad Rev %</th>
+                <th>Cum GMV %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: LIGHTGBM ML, SHAP & 500-ORDER QUEUE ================= -->
+    <section class="tab-panel" id="panel-ml">
+      <div class="grid-2-eq">
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono violet">CHRONOLOGICAL OUT-OF-TIME SPLIT · ZERO LEAKAGE</span>
+              <h2>Model Benchmark (Train ≤Mar '18 · Val Apr–May · Test ≥Jun)</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table mono" id="mlBenchTable">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Val AUC</th>
+                  <th>Val PR-AUC</th>
+                  <th>Test AUC (95% CI)</th>
+                  <th>Test PR-AUC</th>
+                  <th>Test Brier ↓</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="roi-compare-box" id="roiCompareBox"></div>
+        </div>
+
+        <div class="card glass">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow mono cyan">EXPLAINABLE AI · LIGHTGBM TREE SHAP</span>
+              <h2>Top-12 Bad-Review Risk Drivers (Mean |SHAP|)</h2>
+            </div>
+            <div class="mini-leg mono">
+              <span><i class="dot rose-bg"></i>Increases Risk</span>
+              <span><i class="dot em-bg"></i>Reduces Risk</span>
+            </div>
+          </div>
+          <div class="chart-wrap h-340"><canvas id="chartShap"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card glass mt-1">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow mono rose">OPERATIONAL ML DEPLOYMENT · 500 REAL HELD-OUT ORDERS</span>
+            <h2>Live High-Risk CS Action Queue (<span id="queueCount">500</span> Orders · <span class="cyan" id="queueGmv">R$0</span> at Risk)</h2>
+          </div>
+          <div class="queue-filters">
+            <select id="qStateFilter" class="search-input mono"><option value="">All States</option></select>
+            <select id="qCatFilter" class="search-input mono"><option value="">All Categories</option></select>
+            <label class="chk-pill mono"><input type="checkbox" id="qLateOnly" /> Late Only</label>
+            <label class="chk-pill mono">Min P(Bad): <strong class="cyan" id="qMinProbVal">0.23</strong> <input type="range" id="qMinProb" min="0.20" max="0.90" step="0.01" value="0.23" /></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table mono" id="queueTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Route</th>
+                <th>Category</th>
+                <th>GMV (R$)</th>
+                <th>Items</th>
+                <th>Delay (d)</th>
+                <th>P(Bad Rev)</th>
+                <th>Actual ★</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap mono">
+    <span>Built by Mostafa Saad · 100% Real Olist Dataset (99,441 Orders · SQLite Star Schema · LightGBM + SHAP · pytest CI)</span>
+    <span><a href="https://mostafasaad91.github.io/" target="_blank" rel="noopener">mostafasaad91.github.io</a></span>
+  </footer>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
