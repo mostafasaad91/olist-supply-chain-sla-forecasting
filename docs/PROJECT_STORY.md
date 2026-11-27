@@ -1,4 +1,4 @@
-# Project Story — Olist E-Commerce Full-Stack Analytics (SQL + Excel + Python + Data Science)
+# Project Story — Olist Supply Chain — SLA Risk & GMV Forecasting (SQL + Excel + Python + Data Science)
 ## قصة بناء المشروع الجامع: ليه عملناه، إزاي اتبنى، وإيه الأسئلة والتحديات الحقيقية اللي واجهتنا؟
 
 ---

@@ -1,12 +1,12 @@
 # Olist E-Commerce — Full-Stack Data Analytics & Data Science Engine
 
-[![Pipeline CI](https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/mostafasaad91/olist-ecommerce-fullstack-analytics/actions/workflows/ci.yml)
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Launch%20BI%20%26%20ML%20App-00E5FF?style=flat-square&logo=githubpages&logoColor=white)](https://mostafasaad91.github.io/olist-ecommerce-fullstack-analytics/)
+[![Pipeline CI](https://github.com/mostafasaad91/olist-supply-chain-sla-forecasting/actions/workflows/ci.yml/badge.svg)](https://github.com/mostafasaad91/olist-supply-chain-sla-forecasting/actions/workflows/ci.yml)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Launch%20BI%20%26%20ML%20App-00E5FF?style=flat-square&logo=githubpages&logoColor=white)](https://mostafasaad91.github.io/olist-supply-chain-sla-forecasting/)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-00E5FF?style=flat-square&logo=python&logoColor=white)
 ![SQLite Star Schema](https://img.shields.io/badge/SQL-Star%20Schema-8B5CF6?style=flat-square)
 ![Excel Live Workbook](https://img.shields.io/badge/Excel-50%2B%20Live%20Formulas-10B981?style=flat-square)
 
-> 🚀 **[Launch Live 4-Page Interactive Executive BI & ML Dashboard ↗](https://mostafasaad91.github.io/olist-ecommerce-fullstack-analytics/)** — Explore monthly GMV + Ridge 80% CI forecast, live What-If SLA Recovery Simulator, 27 Brazilian states, 74 categories, LightGBM SHAP drivers & the 500-order High-Risk CS Action Queue directly in your browser.
+> 🚀 **[Launch Live 4-Page Interactive Executive BI & ML Dashboard ↗](https://mostafasaad91.github.io/olist-supply-chain-sla-forecasting/)** — Explore monthly GMV + Ridge 80% CI forecast, live What-If SLA Recovery Simulator, 27 Brazilian states, 74 categories, LightGBM SHAP drivers & the 500-order High-Risk CS Action Queue directly in your browser.
 
 ### SQL (Star Schema) · Excel (Live Executive Dashboard & What-If Simulator) · Python (Statistical Testing) · Data Science (LightGBM + SHAP + Time-Series Forecasting)
 
